@@ -1,0 +1,87 @@
+@import "tailwindcss";
+
+@theme {
+  /* Surfaces */
+  --color-base: #0B0E14;
+  --color-surface: #141822;
+  --color-surface-raised: #1A1F2C;
+  --color-border: #1D2230;
+  --color-border-bright: #2A3142;
+
+  /* Text */
+  --color-text-primary: #E8EAED;
+  --color-text-secondary: #7C8699;
+  --color-text-muted: #4D566B;
+
+  /* Status */
+  --color-healthy: #3DDC97;
+  --color-healthy-dim: #1F5E45;
+  --color-warning: #F0B83D;
+  --color-warning-dim: #6B5320;
+  --color-critical: #E85D5D;
+  --color-critical-dim: #5C2424;
+  --color-accent: #5B8DEF;
+  --color-accent-dim: #21304F;
+
+  /* Type */
+  --font-display: "Space Grotesk", sans-serif;
+  --font-body: "Inter", sans-serif;
+  --font-mono: "JetBrains Mono", monospace;
+}
+
+@layer base {
+  * {
+    border-color: var(--color-border);
+  }
+
+  html {
+    background-color: var(--color-base);
+  }
+
+  body {
+    background-color: var(--color-base);
+    color: var(--color-text-primary);
+    font-family: var(--font-body);
+    -webkit-font-smoothing: antialiased;
+  }
+
+  ::selection {
+    background-color: var(--color-accent-dim);
+    color: var(--color-text-primary);
+  }
+
+  /* Visible keyboard focus, never suppressed */
+  :focus-visible {
+    outline: 2px solid var(--color-accent);
+    outline-offset: 2px;
+  }
+}
+
+@layer utilities {
+  .font-display {
+    font-family: var(--font-display);
+  }
+  .font-mono {
+    font-family: var(--font-mono);
+  }
+
+  .scrollbar-thin::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+  .scrollbar-thin::-webkit-scrollbar-track {
+    background: transparent;
+  }
+  .scrollbar-thin::-webkit-scrollbar-thumb {
+    background-color: var(--color-border-bright);
+    border-radius: 3px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
